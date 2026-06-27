@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra cứu điểm - Lớp 6 thầy Linh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+
+        .header .subtitle {
+            color: #999;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .instruction {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .instruction strong {
+            color: #667eea;
+        }
+
+        .search-section {
+            margin-bottom: 25px;
+        }
+
+        .search-section label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-box button {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .search-box button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .search-box button:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            margin-top: 25px;
+        }
+
+        .result-item {
+            background: #f9f9f9;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+
+        .result-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .result-name {
+            font-weight: 700;
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .result-score {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-score label {
+            color: #666;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .result-score .score {
+            background: #667eea;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .no-result {
+            text-align: center;
+            padding: 30px 20px;
+            color: #999;
+        }
+
+        .no-result p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .suggestion {
+            color: #667eea;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .error {
+            background: #fee;
+            border: 2px solid #fcc;
+            color: #c33;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Tra cứu Điểm</h1>
+            <p><strong>Lớp 6 thầy Linh</strong></p>
+            <p class="subtitle">Bài kiểm tra năng lực</p>
+        </div>
+
+        <div class="instruction">
+            <strong>📝 Hướng dẫn:</strong><br>
+            Nhập <strong>tên con em</strong> (ví dụ: "Anh", "Linh", "Bảo") rồi bấm <strong>"Tra cứu"</strong> để xem điểm. 
+            Có thể nhập tên đệm hoặc tên riêng.
+        </div>
+
+        <div class="search-section">
+            <label for="search-input">Tên con em:</label>
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="Ví dụ: Anh, Linh, Hân..." 
+                    autocomplete="off"
+                >
+                <button onclick="timKiem()">Tra cứu</button>
+            </div>
+        </div>
+
+        <div class="results" id="results"></div>
+
+        <div class="footer">
+            Cập nhật lần cuối: Ngày hôm nay
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu điểm
+        const diem = [
+            { ho: "Trần Thị", ten: "Linh", anh: "Anh", diem: 6 },
+            { ho: "Vũ", ten: "Bảo", anh: "Anh", diem: 7.5 },
+            { ho: "Đỗ Trần", ten: "Phương", anh: "Anh", diem: 5.25 },
+            { ho: "Hà", ten: "Bảo", anh: "Anh", diem: 7.75 },
+            { ho: "Phạm", ten: "Trâm", anh: "Anh", diem: 7.5 },
+            { ho: "Chu", ten: "Nguyên", anh: "Bảo", diem: 5.25 },
+            { ho: "Vũ Thị", ten: "Ngọc", anh: "Diệp", diem: 8 },
+            { ho: "Nguyễn", ten: "Tiến", anh: "Đạt", diem: 4.5 },
+            { ho: "Trần Ngọc", ten: "Bảo", anh: "Hân", diem: 7.25 },
+            { ho: "Chu", ten: "Trung", anh: "Hiếu", diem: 8 },
+            { ho: "Lê", ten: "Trung", anh: "Hiếu", diem: null },
+            { ho: "Trần", ten: "Thanh", anh: "Hoa", diem: 7 },
+            { ho: "Bùi", ten: "Đình", anh: "Hoàng", diem: null },
+            { ho: "Trần", ten: "Anh", anh: "Hoàng", diem: 4.25 },
+            { ho: "Trần", ten: "Đức", anh: "Khoa", diem: 8.25 },
+            { ho: "Trần Huỳnh", ten: "Thiên", anh: "Kim", diem: 7.75 },
+            { ho: "Trần", ten: "Phương", anh: "Linh", diem: 6.75 },
+            { ho: "Nguyễn", ten: "Hà", anh: "My", diem: null },
+            { ho: "Đặng", ten: "Hà", anh: "My", diem: 8.75 },
+            { ho: "Vũ", ten: "Bảo", anh: "Ngọc", diem: 6.5 },
+            { ho: "Phan", ten: "Yến", anh: "Nhi", diem: 7.75 },
+            { ho: "Nguyễn", ten: "Thị", anh: "Nhung", diem: 6.5 },
+            { ho: "Trần", ten: "Đại", anh: "Phong", diem: 5.75 },
+            { ho: "Văn", ten: "Ngọc", anh: "Quỳnh", diem: 2.25 },
+            { ho: "Phan Ngọc", ten: "Huyền", anh: "Trang", diem: 6 },
+            { ho: "Vũ", ten: "Thị", anh: "Trang", diem: 7.75 },
+            { ho: "Trần", ten: "Anh", anh: "Tuấn", diem: 6.75 },
+            { ho: "Trần", ten: "Bá", anh: "Tùng", diem: 6.5 },
+            { ho: "Phạm", ten: "Anh", anh: "Thư", diem: 5.75 }
+        ];
+
+        function timKiem() {
+            const input = document.getElementById('search-input').value.trim().toLowerCase();
+            const resultsDiv = document.getElementById('results');
+
+            if (!input) {
+                resultsDiv.innerHTML = '<div class="error">⚠️ Vui lòng nhập tên con em</div>';
+                return;
+            }
+
+            const ketQua = diem.filter(hs => {
+                const fullName = `${hs.ho} ${hs.ten} ${hs.anh}`.toLowerCase();
+                return fullName.includes(input);
+            });
+
+            if (ketQua.length === 0) {
+                resultsDiv.innerHTML = `
+                    <div class="no-result">
+                        <p>😟 Không tìm thấy học sinh có tên: "<strong>${input}</strong>"</p>
+                        <p class="suggestion">Gợi ý: Thử nhập tên riêng hoặc tên đệm</p>
+                    </div>
+                `;
+                return;
+            }
+
+            resultsDiv.innerHTML = ketQua.map(hs => `
+                <div class="result-item">
+                    <div class="result-name">👤 ${hs.ho} ${hs.ten} ${hs.anh}</div>
+                    <div class="result-score">
+                        <label>Điểm khảo sát:</label>
+                        <span class="score">${hs.diem !== null ? hs.diem : 'Chưa có'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cho phép bấm Enter để tìm kiếm
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                timKiem();
+            }
+        });
+
+        // Focus vào input khi tải trang
+        document.getElementById('search-input').focus();
+    </script>
+</body>
+</html>
